@@ -74,25 +74,24 @@
 
     if (contactForm) {
         contactForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-
             var name = document.getElementById('name').value.trim();
             var email = document.getElementById('email').value.trim();
             var message = document.getElementById('message').value.trim();
 
             if (!name || !email || !message) {
+                e.preventDefault();
                 showToast('Please fill in all fields.', 'error');
                 return;
             }
 
             var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(email)) {
+                e.preventDefault();
                 showToast('Please enter a valid email address.', 'error');
                 return;
             }
 
-            showToast('Thank you, ' + name + '! Your message has been noted.', 'success');
-            contactForm.reset();
+            showToast('Sending message...', 'success');
         });
     }
 

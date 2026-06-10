@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HMS Documentation - Thembinkosi Dlamini</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
         .doc-container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 120px auto 5rem;
             padding: 0 2rem;
         }
@@ -21,8 +21,21 @@
         }
         .doc-section h2 {
             color: var(--primary);
-            margin-bottom: 1rem;
+            margin-bottom: 1.25rem;
             font-size: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+        .doc-section h3 {
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .doc-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
         }
         .doc-table {
             width: 100%;
@@ -30,22 +43,26 @@
             margin-bottom: 1.5rem;
         }
         .doc-table td {
-            padding: 0.5rem 0;
+            padding: 0.6rem 0;
             border-bottom: 1px solid var(--border);
         }
         .doc-table td:first-child {
             font-weight: 600;
             color: var(--primary);
-            width: 40%;
+            width: 35%;
         }
         .doc-list {
             padding-left: 1.5rem;
             margin: 0.5rem 0;
         }
         .doc-list li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.6rem;
             color: var(--text-secondary);
-            line-height: 1.6;
+            line-height: 1.7;
+        }
+        .doc-sublist {
+            margin-top: 0.4rem;
+            margin-bottom: 0.4rem;
         }
         .back-link {
             display: inline-flex;
@@ -53,6 +70,60 @@
             gap: 0.5rem;
             color: var(--primary);
             margin-bottom: 2rem;
+        }
+        .screenshot {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .screenshot h4 {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-top: 0.75rem;
+        }
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1.5rem;
+        }
+        .result-table th {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        .result-table th:first-child {
+            border-radius: var(--radius) 0 0 0;
+        }
+        .result-table th:last-child {
+            border-radius: 0 var(--radius) 0 0;
+        }
+        .result-table td {
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        .result-table tr:nth-child(even) {
+            background: var(--bg);
+        }
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+        }
+        .tech-table td {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .tech-table td:first-child {
+            font-weight: 600;
+            color: var(--primary);
+            width: 30%;
         }
     </style>
 </head>
@@ -64,16 +135,16 @@
     </nav>
 
     <div class="doc-container">
-        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
-        
-        <h1>HMS Documentation</h1>
-        
+        <a href="../index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+
+        <h1 style="color: var(--primary); margin-bottom: 2rem; font-size: 2.2rem;">HMS Documentation</h1>
+
         <section class="doc-section">
             <h2>Student Information</h2>
             <table class="doc-table">
                 <tr><td>Faculty</td><td>Faculty of Engineering and Technology</td></tr>
                 <tr><td>Department</td><td>BSc (Honors) Network Security and Computer Forensics</td></tr>
-                <tr><td>Module Code</td><td>Programming using Java C7-JAV-BDLCD-01</td></tr>
+                <tr><td>Module</td><td>Programming using Java C7-JAV-BDLCD-01</td></tr>
                 <tr><td>Title</td><td>HMS Documentation</td></tr>
                 <tr><td>Student ID</td><td>2127524</td></tr>
                 <tr><td>Lecturer/Facilitator</td><td></td></tr>
@@ -81,14 +152,161 @@
         </section>
 
         <section class="doc-section">
-            <h2>Challenges</h2>
-            <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
-                The system lacks some functionalities like filters for listings. The current system has an ability to view listings 
-                which would result in a long list as data capture is updated. There's a need to manage staff and receptionist 
-                authority to create appointments on behalf of patients. This is a comprehensive system which requires commitment 
-                for it to properly work as required. I currently work as a full time employee at EHLS – NTRL Eswatini which 
-                is a challenge to the project. This system requires installation on user PC for it to work.
-            </p>
+            <h2>Introduction</h2>
+            <p>In this busy world we do not have the time to wait in long hospital queues. The problem is, queuing at hospitals is often managed manually by administrative staff, where you take a token and then wait for your turn. The most frustrating part is traveling a long distance only to find out the doctor is on leave or unable to take appointments.</p>
+            <p>The project is centred on the development of a Hospital Management System (HMS). This system provides for the registration of new patients, appointments and hospital staff (Doctors, Receptionists and Admin). Users of the system can keep track of appointments generated by patients.</p>
+            <p>The system will enable users to check for the availability of doctors and set appointments at the hospital without having to be physically there. Doctors can also check for pending appointments by patient and update the appointments as needed. Additionally, receptionists can create appointments on behalf of patients.</p>
+            <p>For users to be able to use most of the system functionalities, they must be registered to the system, gaining credentials to log in. After registering, the user can log into the system using a username and password. Only registered users will be able to use any of the system functionality.</p>
+        </section>
+
+        <section class="doc-section">
+            <h2>System Functionality</h2>
+            <ol class="doc-list">
+                <li>Registration of user profile by patient.</li>
+                <li>Creation and management of appointments by patient.</li>
+                <li>Registration and management of users (Patient, Doctor, Receptionist and Admin) by admin.</li>
+                <li>View and management of appointment list by staff (Receptionist, Doctor and Admin).</li>
+            </ol>
+        </section>
+
+        <section class="doc-section">
+            <h2>Database Normalization</h2>
+
+            <h3>First Normal Form (1NF)</h3>
+            <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">Each table contains atomic values and each record is unique.</p>
+            <ul class="doc-list">
+                <li>PATIENT_APPOINTMENT_TB (FNAME, LNAME, DOB, GENDER, PHONE, ADDRESS, DATE, TIME, DOCTOR, STATUS, RECEPTIONIST)</li>
+                <li>DOCTOR_TB (FNAME, LNAME, DOB, GENDER, PHONE, SPECIALIZATION)</li>
+                <li>RECEPTIONIST_TB (FNAME, LNAME, DOB, GENDER, PHONE, SPECIALIZATION)</li>
+                <li>ADMIN_TB (FNAME, LNAME, DOB, GENDER, PHONE, SPECIALIZATION)</li>
+            </ul>
+
+            <h3>Second Normal Form (2NF)</h3>
+            <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">All non-key attributes are fully functionally dependent on the primary key.</p>
+            <ul class="doc-list">
+                <li>PATIENT_TB (ID, FNAME, LNAME, DOB, GENDER, PHONE, ADDRESS)</li>
+                <li>APPOINTMENT_TB (ID, DATE, TIME, DOCTOR, STATUS, PATIENT_ID)</li>
+            </ul>
+
+            <h3>Third Normal Form (3NF)</h3>
+            <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">No transitive dependencies exist; non-key attributes depend directly on the primary key.</p>
+            <ul class="doc-list">
+                <li>APPOINTMENT_TB (ID, DATE, TIME, DOCTOR, STATUS, PATIENT_ID)</li>
+                <li>PERSON_TB (ID, FNAME, LNAME, DOB, GENDER, PHONE)</li>
+                <li>USER_TB (ID, USERNAME, PASSWORD)</li>
+                <li>PATIENT_TB (ID, ADDRESS)</li>
+                <li>CLINICIAN_TB (ID, ROLE, SPECIALIZATION)</li>
+            </ul>
+        </section>
+
+        <section class="doc-section">
+            <h2>Flowcharts</h2>
+            <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">The system uses flowcharts to model the main system flow and clinical functionality. These diagrams illustrate the sequential steps involved in patient registration, appointment scheduling, and staff management workflows within the Hospital Management System.</p>
+            <div class="screenshot">
+                <i class="fas fa-project-diagram" style="font-size: 3rem; color: var(--primary); opacity: 0.3;"></i>
+                <h4>Main System Flowchart</h4>
+                <img src="../images/Flow1.png">
+            </div>
+            <div class="screenshot">
+                <i class="fas fa-user-md" style="font-size: 3rem; color: var(--primary); opacity: 0.3;"></i>
+                <h4>Clinical Functionality Flowchart</h4>
+                <img src="../images/Clinical.png">
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>Unified Modeling Language Diagrams</h2>
+            <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem;">The UML diagrams model the system structure and behaviour. Notation: <strong>"-" indicates a private method</strong>, <strong>"+" indicates a public method</strong>, and no prefix indicates package-level visibility. These diagrams represent the relationships between patient, doctor, receptionist, and admin entities within the system.</p>
+            <div class="screenshot">
+                <i class="fas fa-diagram-project" style="font-size: 3rem; color: var(--primary); opacity: 0.3;"></i>
+                <h4>UML Class Diagrams</h4>
+                <img src="../images/uml.png">
+                
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>The System</h2>
+            <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">The following screenshots demonstrate the Hospital Management System interface and its various functionalities.</p>
+
+            <div class="screenshot">
+                <i class="fas fa-desktop" style="font-size: 3rem; color: var(--primary); opacity: 0.3;"></i>
+                <h4>System Screenshot 1 – Home Screen</h4>
+                <img src="../images/Home.png" style="align-items: center;">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">Home screen of the HMS. For a doctor, the clinical functionality allows the patient to register, update, and list appointments. The staff functionalities allow manipulation of the system according to their specialization.</p>
+            </div>
+
+            <div class="screenshot">
+                <i class="fas fa-sign-in-alt" style="font-size: 3rem; color: var(--primary); opacity: 0.3;"></i>
+                <h4>System Screenshot 2 – Patient Login Window</h4>
+                <img src="../images/PatientLog.png">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">Demonstrates the patient login window. New clients can register to the system, existing clients can log in, or users can close the window to return to the home screen. After successful login, the client can view listings and create appointments.</p>
+            </div>
+
+            <div class="screenshot">
+                <i class="fas fa-calendar-plus" style="font-size: 3rem; color: var(--primary); opacity: 0.3;"></i>
+                <h4>System Screenshot 3 – Create Appointment</h4>
+                <img src="../images/createAppoint.png">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">Shows the client interface for creating a new appointment after successful login.</p>
+            </div>
+
+        
+            <div class="screenshot">
+                <i class="fas fa-user-plus" style="font-size: 3rem; color: var(--primary); opacity: 0.3;"></i>
+                <h4>System Screenshot 5 – Staff Profile Entry (Admin)</h4>
+                <img src="../images/profile.png">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">Shows a staff profile entry window, which is an admin functionality. The profile shown is for a doctor who is a cardiologist by specialty. An administrator can manage all users in the system, including staff and patients.</p>
+            </div>
+
+            <div class="screenshot">
+                <i class="fas fa-list-alt" style="font-size: 3rem; color: var(--primary); opacity: 0.3;"></i>
+                <h4>System Screenshot 6 – Administrator Menu</h4>
+                <img src="../images/adminMenu.png">
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">Shows the administrator menu after login. Functionalities include listing staff, adding new users, and listing patients.</p>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>Functional Status</h2>
+            <table class="result-table">
+                <tr>
+                    <th>Functionality</th>
+                    <th>Status</th>
+                </tr>
+                <tr><td>Login (Patient)</td><td>Functional</td></tr>
+                <tr><td>Register and manage own profile (Patient)</td><td>Functional</td></tr>
+                <tr><td>Create and manage appointment (Patient)</td><td>Functional</td></tr>
+                <tr><td>List appointments (Patient)</td><td>Functional</td></tr>
+                <tr><td>Login (Staff – Receptionist, Doctor, Admin)</td><td>Functional</td></tr>
+                <tr><td>Register staff and manage profile (Admin)</td><td>Functional</td></tr>
+                <tr><td>Manage profile (Staff)</td><td>Functional</td></tr>
+                <tr><td>Create appointment (Receptionist)</td><td>Non-Functional</td></tr>
+                <tr><td>List appointments by patient (Doctor)</td><td>Functional</td></tr>
+                <tr><td>List appointments (Staff)</td><td>Functional</td></tr>
+                <tr><td>Manage Appointments (Staff)</td><td>Non-Functional</td></tr>
+            </table>
+        </section>
+
+        <section class="doc-section">
+            <h2>Technologies</h2>
+
+            <h3>Hardware</h3>
+            <table class="tech-table">
+                <tr><td>Device</td><td>Dell Latitude 5490 Notebook</td></tr>
+                <tr><td>System</td><td>64-bit Windows OS</td></tr>
+                <tr><td>Processor</td><td>Intel(R) Core(TM) i5-4200M CPU @ 2.50GHz, 2501 MHz, 2 Core(s), 4 Logical Processor(s)</td></tr>
+                <tr><td>RAM</td><td>4 GB</td></tr>
+                <tr><td>Storage</td><td>500 GB HDD</td></tr>
+            </table>
+
+            <h3>Software</h3>
+            <table class="tech-table">
+                <tr><td>IDE</td><td>Apache NetBeans IDE 15</td></tr>
+                <tr><td>JDK</td><td>JDK 19</td></tr>
+                <tr><td>Database</td><td>MySQL Community Server 8.0.31</td></tr>
+                <tr><td>DB Tool</td><td>MySQL Workbench 8.0</td></tr>
+                <tr><td>Connector</td><td>mysql-connector-java-8.0.31</td></tr>
+            </table>
         </section>
 
         <section class="doc-section">
@@ -106,12 +324,12 @@
             <h2>References</h2>
             <ol class="doc-list">
                 <li>Rob & Coronel, 2015, Database Systems – Design, Implementation and Management, Thomas Learning, pp. 176-185.</li>
-                <li>Carlos Coronel, Steven Morris, Peter Rob Systems – Database Systems: Design, Implementation, and Management, Tenth Edition, pp 381 – 446</li>
+                <li>Carlos Coronel, Steven Morris, Peter Rob, Systems – Database Systems: Design, Implementation, and Management, Tenth Edition, pp 381 – 446</li>
                 <li>Deitel, Deitel & Santry, 2005 - Advanced Java 2 Platform, Deitel, pp. 444 -520.</li>
                 <li>Java, the complete reference, ninth edition, pp. 321 – 348</li>
-                <li>MySQL CREATE DATABASE Statement https://www.mysql.com</li>
-                <li>Java How to program https://www.youtube.com</li>
-                <li>Deitel Deitel, Java how to program, fifth edition, pp 1179 – 1195</li>
+                <li>MySQL CREATE DATABASE Statement <a href="https://www.mysql.com" target="_blank">https://www.mysql.com</a></li>
+                <li>Java How to program <a href="https://www.youtube.com" target="_blank">https://www.youtube.com</a></li>
+                <li>Deitel, Java how to program, fifth edition, pp 1179 – 1195</li>
                 <li>Herbert Schildt – Java, the complete reference, ninth edition, Exception handling, pp. 321 – 349</li>
                 <li>C7 – JAV – 11_BDLC_01 Laboratory exercise 6, How to create a frame and a button.</li>
             </ol>
